@@ -1,0 +1,23 @@
+{
+  "workloads": [
+    {"kernel":"matmul","size":128,"reps":1},
+    {"kernel":"matmul_tiled","size":128,"reps":1},
+    {"kernel":"conv","size":256,"reps":3},
+    {"kernel":"transpose","size":256,"reps":3},
+    {"kernel":"transpose_tiled","size":256,"reps":3},
+    {"kernel":"chase","size":256,"reps":3}
+  ],
+  "baseline":{"cpu":"o3","clock":"2GHz","l1i":"32KiB","l1d":"32KiB","l2":"256KiB","l1_assoc":4,"l2_assoc":8,"width":4},
+  "variants":[
+    {"name":"minor","cpu":"minor"},
+    {"name":"l1d_8k","l1d":"8KiB"},
+    {"name":"l1d_16k","l1d":"16KiB"},
+    {"name":"l1d_64k","l1d":"64KiB"},
+    {"name":"l1assoc2","l1_assoc":2},
+    {"name":"l1assoc8","l1_assoc":8},
+    {"name":"l2_128k","l2":"128KiB"},
+    {"name":"l2_512k","l2":"512KiB"},
+    {"name":"width2","width":2},
+    {"name":"width8","width":8}
+  ]
+}
